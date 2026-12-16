@@ -16,6 +16,13 @@ import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
 
+const canonicalUrl = "https://www.kirimbaranglogistik.com/";
+const shareUrl = "https://sewamobilbox.nalarutama.my.id/";
+const shareTitle = "Sewa Mobil Box & Truk dengan Sopir | Fauzi Transindo";
+const shareDescription =
+  "Sewa satu armada khusus (FTL) dengan sopir untuk angkut barang antarkota dari Bandung dan Jakarta. Pilih Granmax Box, CDE Engkel, atau CDD Dobel.";
+const shareImage = `${shareUrl}og-sewa-mobil-box-fauzi-transindo.jpg`;
+const shareImageAlt = "Banner Fauzi Transindo dengan foto armada truk box dan sopir.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,15 +30,24 @@ export const Route = createFileRoute("/")({
       { title: "Sewa Mobil Box & Truk dengan Sopir Bandung | Fauzi Transindo" },
       { name: "description", content: "Sewa mobil box dan truk dengan sopir dari Bandung & Jakarta. Sistem FTL: satu armada khusus, bukan ekspedisi per kg. Granmax, CDE Engkel, dan CDD Dobel untuk angkutan barang serta pindahan." },
       { name: "keywords", content: "sewa mobil box bandung, sewa truk bandung, sewa engkel box bandung, sewa cdd bandung, jasa trucking bandung, angkutan barang antarkota, jasa pindahan bandung" },
-      { property: "og:title", content: "Fauzi Transindo — Sewa Mobil Box & Truk dengan Sopir Bandung" },
-      { property: "og:description", content: "Sewa satu armada khusus (FTL) dengan sopir: Granmax, CDE Engkel, CDD Dobel. Bukan pengiriman paket per kg." },
-      { property: "og:url", content: "https://fauzitransindo.com" },
+      { property: "og:title", content: shareTitle },
+      { property: "og:description", content: shareDescription },
+      { property: "og:url", content: shareUrl },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "id_ID" },
+      { property: "og:site_name", content: "Fauzi Transindo" },
+      { property: "og:image", content: shareImage },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: shareImageAlt },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Fauzi Transindo — Pengiriman Barang Antar Kota Bandung & Jakarta" },
-      { name: "twitter:description", content: "Sewa mobil box dan truk dengan sopir untuk angkut barang, distribusi, dan pindahan antarkota." },
+      { name: "twitter:title", content: shareTitle },
+      { name: "twitter:description", content: shareDescription },
+      { name: "twitter:image", content: shareImage },
+      { name: "twitter:image:alt", content: shareImageAlt },
     ],
-    links: [{ rel: "canonical", href: "https://fauzitransindo.com" }],
+    links: [{ rel: "canonical", href: canonicalUrl }],
     scripts: [
       {
         type: "application/ld+json",
@@ -39,7 +55,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": ["LocalBusiness", "MovingCompany"],
           name: "Fauzi Transindo",
-          url: "https://fauzitransindo.com",
+          url: canonicalUrl,
           telephone: "+6282117207037",
           email: "fauzitransindo@gmail.com",
           address: {
