@@ -133,6 +133,10 @@ test("template situs Cloudflare memerlukan HTTPS dan origin resmi tanpa mewarisi
   assert.match(res.headers.get("Set-Cookie"), /HttpOnly/);
   assert.equal((await res.json()).session.token, undefined);
   assert.equal((await site.fetch(request("/api/admin/session"), options)).status, 401);
+  assert.equal((await site.fetch(request("/admin"), options)).status, 403);
+  assert.equal((await site.fetch(request("/admin/login"), options)).status, 403);
+  assert.equal((await site.fetch(new Request("https://fauzi-transindo-site.example.workers.dev/admin"), options)).status, 404);
+  assert.equal((await site.fetch(new Request("https://fauzi-transindo-site.example.workers.dev/api/admin/session"), options)).status, 404);
 });
 
 

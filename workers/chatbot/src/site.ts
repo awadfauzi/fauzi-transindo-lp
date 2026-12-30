@@ -41,6 +41,20 @@ export default {
       if (denial) return fail(denial);
       if (!env.DB || env.CHAT_MODE === "openai") return fail(503);
       const cfAccess = env.cfAccess ?? parseCloudflareAccessConfig(env) ?? undefined;
+      if (isAdminPath(url.pathname) && !cfAccess) {
+        const isApi = url.pathname === "/api/admin" || url.pathname.startsWith("/api/admin/");
+        return Response.json(
+          { error: { code: "cloudflare_access_not_configured" } },
+          {
+            status: isApi ? 401 : 403,
+            headers: {
+              "Cache-Control": "no-store",
+              "X-Robots-Tag": "noindex, nofollow",
+              "X-Content-Type-Options": "nosniff",
+            },
+          },
+        );
+      }
       return await worker.fetch(request, {
         DB: env.DB, CHAT_MODE: env.CHAT_MODE, cookieSession: true,
         cfAccess,
