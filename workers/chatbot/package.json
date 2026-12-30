@@ -1,0 +1,21 @@
+{
+  "name": "fauzi-transindo-chatbot-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local --ip 127.0.0.1 --var CHAT_MODE:mock --var CHAT_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000",
+    "admin:dev": "wrangler dev --local --ip 127.0.0.1 --port 8791 --var ADMIN_ORIGIN:http://127.0.0.1:8791",
+    "admin:provision:local": "node scripts/provision-local-admin.mjs",
+    "d1:migrate:local": "wrangler d1 migrations apply DB --local",
+    "d1:seed:local": "wrangler d1 execute DB --local --file=seeds/synthetic.sql",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "wrangler types node_modules/.fauzi-worker-configuration.d.ts --strict-vars=false && tsc -p tsconfig.json",
+    "preview:dev": "wrangler dev --config wrangler.preview.jsonc --local --ip 127.0.0.1 --port 8796 --var PREVIEW_ORIGIN:http://127.0.0.1:8796 --persist-to .wrangler/preview",
+    "preview:migrate": "wrangler d1 migrations apply PREVIEW_DB --config wrangler.preview.jsonc --local --persist-to .wrangler/preview",
+    "bench:free": "node scripts/measure-free.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
+  }
+}

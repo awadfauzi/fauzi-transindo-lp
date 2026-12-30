@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -36,7 +37,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -77,6 +78,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
+      ...(import.meta.env.FAUZI_PREVIEW ? [{ name: "robots", content: "noindex, nofollow" }] : []),
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Fauzi Transindo — Jasa Trucking & Pindahan Terpercaya" },
@@ -88,8 +90,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Fauzi Transindo — Jasa Trucking & Pindahan Terpercaya" },
       { name: "twitter:description", content: "Jasa pengiriman barang dan pindahan ke seluruh Indonesia. Pelayanan personal, aman, dan terpercaya. Konsultasi gratis via WhatsApp." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/45577c6a-aea7-4152-986d-e3b8fc94dd5c" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/45577c6a-aea7-4152-986d-e3b8fc94dd5c" },
+      { property: "og:image", content: import.meta.env.FAUZI_PREVIEW ? "/og-image.jpg" : "https://www.kirimbaranglogistik.com/og-image.jpg" },
+      { name: "twitter:image", content: import.meta.env.FAUZI_PREVIEW ? "/og-image.jpg" : "https://www.kirimbaranglogistik.com/og-image.jpg" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -111,21 +113,21 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         
 
-        <script
+        {!import.meta.env.FAUZI_PREVIEW && <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T6P85DFJ');`,
           }}
-        />
+        />}
       </head>
       <body>
-        <noscript>
+        {!import.meta.env.FAUZI_PREVIEW && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-T6P85DFJ"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
-        </noscript>
+        </noscript>}
         {children}
         <Scripts />
       </body>

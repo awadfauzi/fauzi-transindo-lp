@@ -15,6 +15,7 @@ import { FAQ } from "@/components/landing/FAQ";
 import { FinalCTA } from "@/components/landing/FinalCTA";
 import { Footer } from "@/components/landing/Footer";
 import { FloatingWhatsApp } from "@/components/landing/FloatingWhatsApp";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 
 
 export const Route = createFileRoute("/")({
@@ -25,14 +26,14 @@ export const Route = createFileRoute("/")({
       { name: "keywords", content: "sewa mobil box bandung, sewa truk bandung, sewa engkel box bandung, sewa cdd bandung, jasa trucking bandung, angkutan barang antarkota, jasa pindahan bandung" },
       { property: "og:title", content: "Fauzi Transindo — Sewa Mobil Box & Truk dengan Sopir Bandung" },
       { property: "og:description", content: "Sewa satu armada khusus (FTL) dengan sopir: Granmax, CDE Engkel, CDD Dobel. Bukan pengiriman paket per kg." },
-      { property: "og:url", content: "https://www.kirimbaranglogistik.com/" },
+      ...(import.meta.env.FAUZI_PREVIEW ? [] : [{ property: "og:url", content: "https://www.kirimbaranglogistik.com/" }]),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Fauzi Transindo — Pengiriman Barang Antar Kota Bandung & Jakarta" },
       { name: "twitter:description", content: "Sewa mobil box dan truk dengan sopir untuk angkut barang, distribusi, dan pindahan antarkota." },
     ],
-    links: [{ rel: "canonical", href: "https://www.kirimbaranglogistik.com/" }],
-    scripts: [
+    links: import.meta.env.FAUZI_PREVIEW ? [] : [{ rel: "canonical", href: "https://www.kirimbaranglogistik.com/" }],
+    scripts: import.meta.env.FAUZI_PREVIEW ? [] : [
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -251,6 +252,7 @@ function LandingPage() {
       <div id="kontak"><FinalCTA /></div>
       <Footer />
       <FloatingWhatsApp />
+      <ChatWidget />
     </main>
   );
 }
